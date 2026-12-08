@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacar SRT de un audio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sacar <mark>SRT</mark> de un audio</h1>
+  <p class="sub">Todo pasa en tu navegador: el audio no se sube a ningún sitio. Gratis.</p>
+</header>
+
+<main>
+  <section class="card" id="paso1">
+    <h2>1. Elige el audio</h2>
+    <input type="file" id="archivo" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.webm">
+    <audio id="reproductor" controls hidden></audio>
+
+    <div class="opciones">
+      <label>Modelo
+        <select id="modelo">
+          <option value="onnx-community/whisper-small_timestamped">Preciso (small, ~250 MB la 1.ª vez)</option>
+          <option value="onnx-community/whisper-base_timestamped">Rápido (base, ~80 MB la 1.ª vez)</option>
+        </select>
+      </label>
+      <label>Idioma
+        <select id="idioma">
+          <option value="spanish">Español</option>
+          <option value="english">Inglés</option>
+        </select>
+      </label>
+      <label>Palabras máx. por frase
+        <input type="number" id="maxPalabras" min="1" max="20" value="6">
+      </label>
+      <label class="check"><input type="checkbox" id="gpu"> Acelerar con GPU (si falla, desmárcalo)</label>
+    </div>
+
+    <button id="transcribir" disabled>Transcribir</button>
+    <div id="estado" class="estado"></div>
+    <progress id="barra" hidden></progress>
+    <p class="nota">¿Ya tienes un SRT y quieres corregirlo? <label class="link">Ábrelo aquí<input type="file" id="abrirSrt" accept=".srt,text/plain" hidden></label></p>
+  </section>
+
+  <section class="card" id="paso2" hidden>
+    <h2>2. Revisa y corrige</h2>
+    <p class="nota">Toca ▶ para oír cada frase. Corrige el texto y los tiempos (min:seg.milésimas). «Partir» corta la frase donde está el cursor.</p>
+    <div class="herramientas">
+      <button id="reagrupar" class="sec">Volver a agrupar (pierde cambios)</button>
+      <label class="check"><input type="checkbox" id="seguir" checked> Resaltar la frase que suena</label>
+    </div>
+    <ol id="filas"></ol>
+  </section>
+
+  <section class="card" id="paso3" hidden>
+    <h2>3. Descarga</h2>
+    <button id="descargar">Descargar .srt</button>
+    <button id="copiar" class="sec">Copiar texto SRT</button>
+    <button id="descargarTxt" class="sec">Descargar guion (.txt)</button>
+  </section>
+</main>
+
+<footer>Usa Whisper (OpenAI, código abierto) con Transformers.js. La primera vez descarga el modelo; después queda guardado en el navegador.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

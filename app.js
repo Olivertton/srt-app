@@ -193,10 +193,24 @@ function bajar(texto, nombre, tipo) {
 }
 $('descargar').addEventListener('click', () => bajar(toSRT(filas), nombreBase() + '.srt', 'application/x-subrip'));
 $('descargarTxt').addEventListener('click', () => bajar(filas.map(f => f.text).join('\n'), nombreBase() + '-guion.txt', 'text/plain'));
+function avisar(t) { setEstado(t); const b = $('copiar'); b.textContent = t; setTimeout(() => (b.textContent = 'Copiar texto del SRT'), 2500); }
 $('copiar').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(toSRT(filas)); setEstado('SRT copiado.'); }
-  catch { setEstado('No se pudo copiar; usa Descargar.', true); }
+  const texto = toSRT(filas);
+  try { await navigator.clipboard.writeText(texto); return avisar('✓ Copiado. Pégalo en el chat.'); } catch {}
+  // Plan B: mostrar el texto seleccionado para copiarlo a mano
+  const ta = $('srtTexto');
+  ta.hidden = false; ta.value = texto; ta.focus(); ta.select();
+  try { if (document.execCommand('copy')) return avisar('✓ Copiado. Pégalo en el chat.'); } catch {}
+  setEstado('Mantén pulsado el texto de abajo → Seleccionar todo → Copiar.');
 });
+// Compartir el archivo (menú de Android: WhatsApp, Claude, Drive...)
+if (navigator.canShare && navigator.canShare({ files: [new File([''], 'a.txt', { type: 'text/plain' })] })) {
+  $('compartir').hidden = false;
+  $('compartir').addEventListener('click', async () => {
+    const f = new File([toSRT(filas)], nombreBase() + '.srt', { type: 'text/plain' });
+    try { await navigator.share({ files: [f], title: f.name }); } catch {}
+  });
+}
 
 // Recupera el último trabajo si se cerró la página
 try {

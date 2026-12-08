@@ -19,5 +19,5 @@ No funciona abriendo `index.html` con doble clic (los navegadores bloquean el wo
 
 ## Técnica
 - [Transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 desde jsDelivr.
-- Modelos `onnx-community/whisper-small_timestamped` y `whisper-base_timestamped` (tiempos por palabra).
+- Modelos `onnx-community/whisper-base_timestamped` (por defecto) y `whisper-small_timestamped`; el audio se corta en trozos de ~28 s por silencios (tiempos por palabra).
 - Las palabras se agrupan en frases: corte en punto, coma (si hay 3+ palabras), pausa > 0,5 s, 6 palabras o 3 s.

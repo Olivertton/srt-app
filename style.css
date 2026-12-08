@@ -34,3 +34,4 @@ progress { width: 100%; accent-color: var(--acc); }
 .tiempos input { width: 7.2em; font-variant-numeric: tabular-nums; padding: 6px; }
 textarea { width: 100%; resize: vertical; min-height: 2.6em; font-size: 1.05rem; }
 .acciones { display: flex; flex-wrap: wrap; }
+label small { color: var(--mute); font-size: .8rem; }

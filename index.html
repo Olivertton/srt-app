@@ -21,8 +21,8 @@
     <div class="opciones">
       <label>Modelo
         <select id="modelo">
-          <option value="onnx-community/whisper-small_timestamped">Preciso (small, ~250 MB la 1.ª vez)</option>
           <option value="onnx-community/whisper-base_timestamped">Rápido (base, ~80 MB la 1.ª vez)</option>
+          <option value="onnx-community/whisper-small_timestamped">Preciso pero lento (small, ~250 MB)</option>
         </select>
       </label>
       <label>Idioma
@@ -31,10 +31,11 @@
           <option value="english">Inglés</option>
         </select>
       </label>
-      <label>Palabras máx. por frase
+      <label>Palabras máx. por línea
         <input type="number" id="maxPalabras" min="1" max="20" value="6">
+        <small>Solo cambia cómo se cortan las líneas del SRT, no la velocidad. Se puede cambiar después sin volver a transcribir.</small>
       </label>
-      <label class="check"><input type="checkbox" id="gpu"> Acelerar con GPU (si falla, desmárcalo)</label>
+      <label class="check"><input type="checkbox" id="gpu"> Acelerar con GPU (mucho más rápido; si falla, desmárcalo)</label>
     </div>
 
     <button id="transcribir" disabled>Transcribir</button>
@@ -47,7 +48,7 @@
     <h2>2. Revisa y corrige</h2>
     <p class="nota">Toca ▶ para oír cada frase. Corrige el texto y los tiempos (min:seg.milésimas). «Partir» corta la frase donde está el cursor.</p>
     <div class="herramientas">
-      <button id="reagrupar" class="sec">Volver a agrupar (pierde cambios)</button>
+      <button id="reagrupar" class="sec">Volver a cortar líneas con el nº de palabras de arriba (pierde cambios)</button>
       <label class="check"><input type="checkbox" id="seguir" checked> Resaltar la frase que suena</label>
     </div>
     <ol id="filas"></ol>

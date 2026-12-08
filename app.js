@@ -23,7 +23,7 @@ $('archivo').addEventListener('change', (e) => {
   setEstado('Listo para transcribir: ' + archivo.name);
 });
 
-if (navigator.gpu) $('gpu').checked = !/Android|iPhone|iPad/i.test(navigator.userAgent);
+if (navigator.gpu) $('gpu').checked = true;
 else $('gpu').disabled = true;
 
 // Decodifica el audio a mono 16 kHz, que es lo que pide Whisper
@@ -61,6 +61,15 @@ worker.onmessage = ({ data }) => {
     const total = vals.reduce((s, d) => s + d.total, 0), hecho = vals.reduce((s, d) => s + d.loaded, 0);
     barra.max = total; barra.value = hecho;
     setEstado(`Descargando modelo (solo la 1.ª vez)… ${Math.round(hecho / 1e6)} de ${Math.round(total / 1e6)} MB`);
+  }
+  if (data.type === 'progress') {
+    barra.max = data.total; barra.value = data.done;
+    let resto = '';
+    if (data.done > 0 && data.done < data.total) {
+      const seg = Math.round(data.elapsed / data.done * (data.total - data.done));
+      resto = ` · faltan ~${seg >= 60 ? Math.round(seg / 60) + ' min' : seg + ' s'}`;
+    }
+    setEstado(`Transcribiendo ${data.done} de ${data.total} trozos de ~30 s${resto} (${data.device === 'webgpu' ? 'con GPU' : 'sin GPU'})`);
   }
   if (data.type === 'done') {
     barra.hidden = true;

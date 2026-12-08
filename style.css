@@ -35,3 +35,4 @@ progress { width: 100%; accent-color: var(--acc); }
 textarea { width: 100%; resize: vertical; min-height: 2.6em; font-size: 1.05rem; }
 .acciones { display: flex; flex-wrap: wrap; }
 label small { color: var(--mute); font-size: .8rem; }
+#mezVista { width: 100%; max-height: 70vh; background: #000; border-radius: 10px; margin: 10px 0; }

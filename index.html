@@ -63,9 +63,26 @@
     <p class="nota">Para pasarlo a un chat: «Copiar texto del SRT» y pégalo en el mensaje.</p>
     <textarea id="srtTexto" readonly rows="6" hidden></textarea>
   </section>
+  <section class="card" id="paso4">
+    <h2>Extra: juntar tu voz con el video</h2>
+    <p class="nota">Sube el video mudo que te paso y tu audio. El video no se recomprime, así que no pierde calidad. La música la pones en Facebook.</p>
+    <div class="opciones">
+      <label>Video mudo (.mp4)<input type="file" id="mezVideo" accept="video/mp4,video/*"></label>
+      <label>Tu audio (si lo dejas vacío, usa el del paso 1)<input type="file" id="mezAudio" accept="audio/*,.m4a,.mp3,.wav"></label>
+    </div>
+    <button id="mezJuntar">Juntar audio y video</button>
+    <div id="mezEstado" class="estado"></div>
+    <progress id="mezBarra" max="1" hidden></progress>
+    <div id="mezSalida" hidden>
+      <video id="mezVista" controls playsinline></video>
+      <button id="mezDescargar">Descargar video</button>
+      <button id="mezCompartir" class="sec" hidden>Compartir video</button>
+    </div>
+  </section>
 </main>
 
 <footer>Usa Whisper (OpenAI, código abierto) con Transformers.js. La primera vez descarga el modelo; después queda guardado en el navegador.</footer>
 <script type="module" src="app.js"></script>
+<script type="module" src="mezclar.js"></script>
 </body>
 </html>

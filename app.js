@@ -1,4 +1,5 @@
 import { cleanWords, groupWords, toSRT, fromSRT, short, parseTime } from './srt.js';
+import { nombreHistoria, proponerDesde } from './nombre.js';
 
 const $ = (id) => document.getElementById(id);
 const estado = $('estado'), barra = $('barra'), audioEl = $('reproductor'), filasEl = $('filas');
@@ -20,8 +21,31 @@ $('archivo').addEventListener('change', (e) => {
   audioEl.src = URL.createObjectURL(archivo);
   audioEl.hidden = false;
   $('transcribir').disabled = false;
+  proponerDesde(archivo);
+  $('audioNombre').hidden = false;
   setEstado('Listo para transcribir: ' + archivo.name);
 });
+
+// Guardar/compartir el audio elegido, renombrado con el nombre de la historia
+function audioConNombre() {
+  const ext = (archivo.name.match(/\.[^.]+$/) || ['.m4a'])[0].toLowerCase();
+  return new File([archivo], nombreHistoria('audio') + ext, { type: archivo.type || 'audio/mp4' });
+}
+$('guardarAudio').addEventListener('click', () => {
+  if (!archivo) return;
+  const f = audioConNombre(), a = document.createElement('a');
+  a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setEstado('Guardado como ' + f.name);
+});
+if (navigator.canShare && navigator.canShare({ files: [new File([''], 'a.m4a', { type: 'audio/mp4' })] })) {
+  $('compartirAudio').hidden = false;
+  $('compartirAudio').addEventListener('click', async () => {
+    if (!archivo) return;
+    const f = audioConNombre();
+    try { await navigator.share({ files: [f], title: f.name }); } catch {}
+  });
+}
 
 if (navigator.gpu) $('gpu').checked = true;
 else $('gpu').disabled = true;
@@ -193,7 +217,7 @@ $('reagrupar').addEventListener('click', () => {
 });
 
 // ---------- 3. Descargar ----------
-function nombreBase() { return (archivo ? archivo.name.replace(/\.[^.]+$/, '') : 'subtitulos'); }
+function nombreBase() { return nombreHistoria(archivo ? archivo.name.replace(/\.[^.]+$/, '') : 'subtitulos'); }
 function bajar(texto, nombre, tipo) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));

@@ -1,6 +1,7 @@
 // Junta el video mudo con la voz en el navegador (ffmpeg.wasm).
 // El video se copia tal cual (sin recomprimir, sin perder calidad).
 // El audio se copia si ya es AAC/MP3 (m4a del móvil); si no, se convierte a AAC 192k.
+import { nombreHistoria, proponerDesde } from './nombre.js';
 const $ = (id) => document.getElementById(id);
 let ff = null;
 
@@ -49,7 +50,7 @@ async function juntar() {
     if (ret !== 0) throw new Error('ffmpeg no pudo juntar los archivos. ¿El video es mp4?');
     const datos = await f.readFile('out.mp4');
     for (const n of ['v.mp4', 'a' + extA, 'out.mp4']) { try { await f.deleteFile(n); } catch {} }
-    const nombre = video.name.replace(/\.[^.]+$/, '') + '-con-voz.mp4';
+    const nombre = nombreHistoria(video.name.replace(/\.[^.]+$/, '').replace(/-?mudo$/i, '')) + '-con-voz.mp4';
     const file = new File([datos], nombre, { type: 'video/mp4' });
     const url = URL.createObjectURL(file);
     $('mezVista').src = url;
@@ -69,3 +70,5 @@ async function juntar() {
 }
 
 $('mezJuntar').addEventListener('click', juntar);
+$('mezVideo').addEventListener('change', (e) => proponerDesde(e.target.files[0]));
+$('mezAudio').addEventListener('change', (e) => proponerDesde(e.target.files[0]));

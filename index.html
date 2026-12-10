@@ -13,10 +13,22 @@
 </header>
 
 <main>
+  <section class="card" id="paso0">
+    <h2>Nombre de la historia</h2>
+    <label>Escríbelo antes de empezar. Así se llamarán el audio, el .srt y el video con voz.
+      <input type="text" id="nombreHistoria" placeholder="p. ej. mama-del-roomie" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </label>
+    <p class="nota">Se queda guardado el último. Si el archivo que subes ya tiene nombre (no «Grabación 12»), lo propongo aquí. Sin acentos ni espacios.</p>
+  </section>
+
   <section class="card" id="paso1">
     <h2>1. Elige el audio</h2>
     <input type="file" id="archivo" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.webm">
     <audio id="reproductor" controls hidden></audio>
+    <div id="audioNombre" hidden>
+      <button id="guardarAudio" class="sec">Guardar audio con el nombre de la historia</button>
+      <button id="compartirAudio" class="sec" hidden>Compartir audio</button>
+    </div>
 
     <div class="opciones">
       <label>Modelo
@@ -82,6 +94,7 @@
 </main>
 
 <footer>Usa Whisper (OpenAI, código abierto) con Transformers.js. La primera vez descarga el modelo; después queda guardado en el navegador.</footer>
+<script type="module" src="nombre.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="mezclar.js"></script>
 </body>
